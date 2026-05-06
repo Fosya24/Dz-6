@@ -15,9 +15,9 @@ public class StatsService {
 
     public int peakSalesNumberMonth(long[] sales) {
         long month = sales[0];
-        for (long i : sales) {
-            if (i >= month) {
-                month = i;
+        for (long money : sales) {
+            if (money >= month) {
+                month = money;
             }
         }
         return Arrays.binarySearch(sales, month) + 1;
@@ -38,8 +38,8 @@ public class StatsService {
     public int monthLowSales(long[] sales) {
         int average = averageSales(sales);
         int count = 0;
-        for (long i : sales)
-            if (i < average) {
+        for (long money : sales)
+            if (money < average) {
                 count++;
             }
         return count;
@@ -48,8 +48,8 @@ public class StatsService {
     public int monthHighSales(long[] sales) {
         int average = averageSales(sales);
         int count = 0;
-        for (long i : sales)
-            if (i > average) {
+        for (long money : sales)
+            if (money > average) {
                 count++;
             }
         return count;
